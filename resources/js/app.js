@@ -1,9 +1,35 @@
-import './bootstrap';
 
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
-import Alpine from 'alpinejs';
+import '../css/app.css';
 
-window.Alpine = Alpine;
+import * as bootstrap from 'bootstrap';
 
-Alpine.start();
+window.bootstrap = bootstrap;
+
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebarClose = document.getElementById('sidebarClose');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+const setSidebarState = (isOpen) => {
+    document.body.classList.toggle('sidebar-open', isOpen);
+};
+
+if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => setSidebarState(true));
+}
+
+if (sidebarClose) {
+    sidebarClose.addEventListener('click', () => setSidebarState(false));
+}
+
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener('click', () => setSidebarState(false));
+}
+
+document.querySelectorAll('.sidebar a').forEach((link) => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth < 992) {
+            setSidebarState(false);
+        }
+    });
+});
