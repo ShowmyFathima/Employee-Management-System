@@ -10,7 +10,7 @@ class DepartmentController extends Controller
     /**
      * Service Object
      */
-    protected $departmentService;
+    protected DepartmentService $departmentService;
 
     /**
      * Constructor

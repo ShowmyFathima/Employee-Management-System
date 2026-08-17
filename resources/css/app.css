@@ -32,35 +32,24 @@ body {
     background: var(--page-bg);
 }
 
+
+/* ==================================================
+   SIDEBAR
+   ================================================== */
+
 .sidebar {
     position: fixed;
     top: 0;
     left: 0;
-    width: 270px;
+    width: 280px;
     height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--sidebar-bg);
-    color: var(--sidebar-text);
-    border-right: 1px solid var(--border-color);
-    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
-    z-index: 1050;
-    transition: transform 0.28s ease-in-out;
-}
-
-.sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.35);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease-in-out;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #ffffff;
+    border-right: 1px solid #E5E7EB;
     z-index: 1045;
-}
-
-body.sidebar-open .sidebar-overlay {
-    opacity: 1;
-    pointer-events: auto;
 }
 
 .sidebar-header {
@@ -232,26 +221,36 @@ body.sidebar-open .sidebar-overlay {
     font-weight: 600;
 }
 
+
+/* ==================================================
+   MAIN WRAPPER
+   ================================================== */
+
 .main-wrapper {
-    margin-left: 270px;
+    margin-left: 280px;
+    width: calc(100% - 280px);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
+
+/* ==================================================
+   TOP NAVBAR
+   ================================================== */
+
 .top-navbar {
     position: fixed;
     top: 0;
-    left: 270px;
-    right: 0;
+    left: 280px;
+    width: calc(100% - 280px);
     height: 70px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 24px;
     background: #ffffff;
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    border-bottom: 1px solid #E5E7EB;
     z-index: 1040;
 }
 
@@ -304,12 +303,23 @@ body.sidebar-open .sidebar-overlay {
     margin-top: 10px !important;
 }
 
+
+/* ==================================================
+   CONTENT
+   ================================================== */
+
 .content-wrapper {
     margin-top: 70px;
     padding: 28px;
-    background: var(--page-bg);
+    width: 100%;
     min-height: calc(100vh - 70px);
+    background: #F8FAFC;
 }
+
+
+/* ==================================================
+   CARD
+   ================================================== */
 
 .card {
     background: #ffffff;
@@ -335,6 +345,11 @@ body.sidebar-open .sidebar-overlay {
     padding: 1.25rem;
 }
 
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
 .btn {
     gap: 0.4rem;
     transition: all 0.2s ease-in-out;
@@ -355,6 +370,11 @@ body.sidebar-open .sidebar-overlay {
     background: #dc2626;
     border-color: #dc2626;
 }
+
+
+/* ==================================================
+   TABLE
+   ================================================== */
 
 .modern-table {
     border-collapse: separate;
@@ -383,6 +403,11 @@ body.sidebar-open .sidebar-overlay {
 .alert {
     border-radius: 12px;
 }
+
+
+/* ==================================================
+   DEPARTMENT CREATE
+   ================================================== */
 
 .department-create-card {
     max-width: 1050px;
@@ -486,7 +511,61 @@ body.sidebar-open .sidebar-overlay {
     border-radius: 12px;
 }
 
+
+/* ==================================================
+   RESPONSIVE SIDEBAR
+   ================================================== */
+
+@media (max-width: 991.98px) {
+
+    .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .top-navbar {
+        left: 0;
+        width: 100%;
+        padding: 0 16px;
+        min-height: 70px;
+    }
+
+    .sidebar {
+        width: min(82vw, 280px);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .content-wrapper {
+        padding: 18px;
+    }
+
+    .navbar-left h4 {
+        font-size: 1rem;
+    }
+
+    .department-form-actions .btn,
+    .department-form-actions {
+        width: 100%;
+    }
+
+    .department-form-actions {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ==================================================
+   SMALL MOBILE
+   ================================================== */
+
 @media (max-width: 767px) {
+
     .department-create-body {
         padding: 1.25rem;
     }
@@ -502,55 +581,7 @@ body.sidebar-open .sidebar-overlay {
     .department-form-actions .btn {
         width: 100%;
     }
+
 }
-
-@media (max-width: 991px) {
-    .sidebar {
-        transform: translateX(-110%);
-        width: 280px;
-        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
-    }
-
-    body.sidebar-open .sidebar {
-        transform: translateX(0);
-    }
-
-    .main-wrapper {
-        margin-left: 0;
-    }
-
-    .top-navbar {
-        position: fixed;
-        left: 0;
-        right: 0;
-    }
-
-    .content-wrapper {
-        margin-top: 70px;
-    }
-}
-
-@media (min-width: 992px) {
-    .navbar-toggle,
-    .sidebar-close {
-        display: none !important;
-    }
-}
-
-@media (max-width: 576px) {
-    .top-navbar {
-        padding: 0 16px;
-        min-height: 70px;
-    }
-
-    .navbar-left h4 {
-        font-size: 1rem;
-    }
-
-    .content-wrapper {
-        padding: 18px;
-    }
-}
-
 
 

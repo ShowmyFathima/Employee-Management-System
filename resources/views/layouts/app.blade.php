@@ -18,8 +18,6 @@
     <div class="app-layout">
         @include('layouts.sidebar')
 
-        <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
         <div class="main-wrapper">
             @include('layouts.navigation')
 

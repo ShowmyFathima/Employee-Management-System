@@ -24,6 +24,7 @@ class DepartmentRepository
     public function update(int $id, array $data)
     {
         $department = $this->findById($id);
+        
         $department->update($data);
 
         return $department;

@@ -6,7 +6,7 @@ use App\Repositories\DepartmentRepository;
 
 class DepartmentService
 {
-    protected $departmentRepository;
+    protected DepartmentRepository $departmentRepository;
 
     public function __construct(DepartmentRepository $departmentRepository)
     {
