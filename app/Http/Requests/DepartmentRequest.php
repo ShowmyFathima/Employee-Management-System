@@ -37,8 +37,8 @@ class DepartmentRequest extends FormRequest
     {
         return[
             'name.required'=>'Department name is required.',
-            'code.requird'=>'Department code is required.',
-            'code.unique'=>'Department code already exist.',
+            'code.required'=>'Department code is required.',
+            'code.unique'=>'Department code already exists.',
 
         ];
 

@@ -10,6 +10,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use App\Models\Department;
+use Laravel\Sanctum\HasApiTokens;
+
 
 #[Fillable([
     'name',
@@ -30,7 +32,7 @@ class User extends Authenticatable
     /**
      * @use HasFactory<UserFactory>
      */
-    use HasFactory, Notifiable, HasRoles;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
     /**
      * Department relationship.

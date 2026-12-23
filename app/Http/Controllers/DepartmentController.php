@@ -28,6 +28,13 @@ class DepartmentController extends Controller
         $departments = $this->departmentService->getAllDepartments();
 
         return view('departments.index', compact('departments'));
+
+
+    //      return response()->json([
+    //     'message' => 'Department fetched Successfully',
+    //     'department' => $departments
+    // ], 201);
+
     }
 
     /**
@@ -47,11 +54,16 @@ class DepartmentController extends Controller
 
     $data['created_by'] = Auth::id();
 
-    $this->departmentService->createDepartment($data);
+    $department=$this->departmentService->createDepartment($data);
 
     return redirect()
         ->route('departments.index')
         ->with('success', 'Department Created Successfully');
+
+    // return response()->json([
+    //     'message' => 'Department Created Successfully',
+    //     'department' => $department
+    // ], 201);
     }
 
     /**
@@ -67,9 +79,9 @@ class DepartmentController extends Controller
      */
     public function edit(int $id)
     {
-        $department = $this->departmentService->getDepartmentById($id);
+        // $department = $this->departmentService->getDepartmentById($id);
 
-        return view('departments.edit', compact('department'));
+        // return view('departments.edit', compact('department'));
     }
 
     /**
@@ -77,7 +89,7 @@ class DepartmentController extends Controller
      */
     public function update(DepartmentRequest $request, int $id)
     {
-        $this->departmentService->updateDepartment(
+       $department= $this->departmentService->updateDepartment(
             $id,
             $request->validated()
         );
@@ -85,6 +97,13 @@ class DepartmentController extends Controller
         return redirect()
             ->route('departments.index')
             ->with('success', 'Department Updated Successfully');
+
+    //     return response()->json([
+    //     'message' => 'Department updated Successfully',
+    //     'department' => $department
+    // ], 201);
+
+
     }
 
     /**
@@ -92,10 +111,17 @@ class DepartmentController extends Controller
      */
     public function destroy(int $id)
     {
-        $this->departmentService->deleteDepartment($id);
+       $department= $this->departmentService->deleteDepartment($id);
 
         return redirect()
             ->route('departments.index')
             ->with('success', 'Department Deleted Successfully');
+
+    //  return response()->json([
+    //     'message' => 'Department delete Successfully',
+    //     'department' => $department
+    //  ], 201);
+
+
     }
 }
